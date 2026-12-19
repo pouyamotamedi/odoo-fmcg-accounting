@@ -830,7 +830,7 @@ export async function getPartnerLedger(partnerId: number): Promise<PartnerLedger
   ], [
     'date', 'move_id', 'move_type', 'account_id', 'journal_id', 'name', 'ref',
     'debit', 'credit',
-  ], 0, 0, 'date asc, move_name asc, id asc');
+  ], 0, 0, 'date asc, id asc, move_name asc');
 
   const rawLines = (lines || []) as Record<string, unknown>[];
   const moveIds = [...new Set(rawLines.flatMap((line) => {
