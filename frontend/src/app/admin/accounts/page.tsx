@@ -244,6 +244,7 @@ function AccountsPageContent() {
         <tbody>{filtered.map((p) => {
           const isExpanded = expandedPartnerIds.has(p.id);
           const ledger = partnerLedgers[p.id] || [];
+          const displayLedger = [...ledger].reverse();
           const ledgerTotal = ledger.length > 0 ? ledger[ledger.length - 1].runningBalance : 0;
           const balancesMatch = Math.abs(ledgerTotal - p.balance) < 0.01;
           return (
@@ -318,7 +319,7 @@ function AccountsPageContent() {
                           <th className="text-right p-2.5">مانده تجمعی</th>
                         </tr>
                       </thead>
-                      <tbody>{ledger.map((line) => {
+                      <tbody>{displayLedger.map((line) => {
                         const isSalesInvoice = line.moveType === 'out_invoice' && line.moveId > 0;
                         const isInvoiceExpanded = expandedInvoiceIds.has(line.moveId);
                         const invoiceLines = invoiceLinesById[line.moveId] || [];
