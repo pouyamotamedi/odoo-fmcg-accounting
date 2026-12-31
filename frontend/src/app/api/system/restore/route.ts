@@ -1,3 +1,4 @@
+import { requireAdminSession } from '@/lib/system-auth';
 import { execFile } from 'child_process';
 import { cp, lstat, mkdir, mkdtemp, readdir, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
@@ -244,6 +245,8 @@ async function restoreFilestore(extractDir: string, sqlFile: string, dbName: str
 }
 
 export async function POST(request: Request) {
+  const denied = await requireAdminSession(request);
+  if (denied) return denied;
   let tempRoot: string | null = null;
   let serviceName = '';
   let serviceStopped = false;
