@@ -1,8 +1,11 @@
+import { requireAdminSession } from '@/lib/system-auth';
 import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import path from 'path';
 
-export async function POST() {
+export async function POST(request: Request) {
+  const denied = await requireAdminSession(request);
+  if (denied) return denied;
   try {
     const installDir = path.resolve(process.cwd(), '..');
     const dbName = process.env.NEXT_PUBLIC_ODOO_DB || 'smoke';

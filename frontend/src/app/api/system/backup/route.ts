@@ -1,3 +1,4 @@
+import { requireAdminSession } from '@/lib/system-auth';
 import { execFile } from 'child_process';
 import { lstat, mkdir, mkdtemp, readFile, rm } from 'fs/promises';
 import { tmpdir } from 'os';
@@ -25,7 +26,9 @@ function getDatabaseConfig() {
   };
 }
 
-export async function POST() {
+export async function POST(request: Request) {
+  const denied = await requireAdminSession(request);
+  if (denied) return denied;
   let tempRoot: string | null = null;
 
   try {
